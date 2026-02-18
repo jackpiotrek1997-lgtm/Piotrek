@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Projekt-Hard MT2 Countdown</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: url('https://wallpapercave.com/wp/wp2685319.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.65);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    text-align: center;
+    background: rgba(15, 15, 15, 0.85);
+    border-radius: 15px;
+    padding: 25px 20px;
+    box-shadow: 0 0 25px rgba(255,215,0,0.6);
+    width: 100%;
+    max-width: 400px;
+}
+
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    color: gold;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid gold;
+    border-radius: 10px;
+    padding: 10px;
+    min-width: 70px;
+}
+
+.number {
+    font-size: 28px;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+.label {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.live {
+    font-size: 30px;
+    color: #00ffcc;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 22px;
+    }
+    .number {
+        font-size: 24px;
+    }
+    .time-box {
+        min-width: 60px;
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+<div class="container">
+
+<div class="title">⚔ Projekt‑Hard MT2 ⚔</div>
+<div class="subtitle">Server startet in:</div>
+
+<div id="countdown" class="countdown">
+
+<div class="time-box">
+<div id="days" class="number">0</div>
+<div class="label">Tage</div>
+</div>
+
+<div class="time-box">
+<div id="hours" class="number">0</div>
+<div class="label">Std</div>
+</div>
+
+<div class="time-box">
+<div id="minutes" class="number">0</div>
+<div class="label">Min</div>
+</div>
+
+<div class="time-box">
+<div id="seconds" class="number">0</div>
+<div class="label">Sek</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+const targetDate = new Date("2026-02-20T17:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+        '<div class="live">🚀 SERVER IST LIVE!</div>';
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
